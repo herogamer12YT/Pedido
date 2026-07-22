@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido de Namoro ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      max-width: 450px;
+      animation: aparecer 1s ease;
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: .3s;
+    }
+
+    #sim {
+      background: #e91e63;
+      color: white;
+    }
+
+    #sim:hover {
+      background: #d81b60;
+      transform: scale(1.1);
+    }
+
+    #nao {
+      background: #ccc;
+      position: relative;
+    }
+
+    @keyframes aparecer {
+      from {
+        transform: scale(.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: subir 4s linear infinite;
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>❤️ Tenho uma pergunta muito especial... ❤️</h1>
+
+  <p>
+    Você fez minha vida melhorar, tudo ganhou cor depois
+    que você apareceu, amo seu jeito, seus olhos, sua personalidade
+    são coisas unicas que, de alguma forma, me conquistou.
+    cada dia que passo a seu lado, cada minuto, cada segundo
+    me deixa cada vez mais apaixonado por você.
+    seus olhos são como buracos negros no espaço, e seu cabelo
+    são como ondas onde eu amaria surfar.
+    quero dizer que você é especial pra mim...por isso te faço
+    a seguinte pergunta:
+
+  </p>
+
+  <h2>Você aceita namorar comigo? 💖</h2>
+
+  <br>
+
+  <div class="buttons">
+    <button id="sim">SIM ❤️</button>
+    <button id="nao">NÃO 😅</button>
+  </div>
+</div>
+
+<script>
+  const btnNao = document.getElementById("nao");
+  const btnSim = document.getElementById("sim");
+
+  btnNao.addEventListener("mouseover", () => {
+    const largura = window.innerWidth - btnNao.offsetWidth;
+    const altura = window.innerHeight - btnNao.offsetHeight;
+
+    btnNao.style.position = "fixed";
+    btnNao.style.left = Math.random() * largura + "px";
+    btnNao.style.top = Math.random() * altura + "px";
+  });
+
+  btnSim.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background:linear-gradient(135deg,#ff758c,#ff7eb3);
+        color:white;
+        text-align:center;
+        font-family:Arial,sans-serif;
+      ">
+        <h1 style="font-size:60px;">🥰❤️</h1>
+        <h1>MUITO OBRIGADO MEU AMOR!!!!</h1>
+        <h2>Prometo fazer o meu melhor para te fazer feliz todos os dias. 💖</h2>
+      </div>
+    `;
+  });
+
+  function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
